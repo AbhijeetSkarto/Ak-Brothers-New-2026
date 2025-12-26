@@ -45,3 +45,9 @@ vite-manifest.json
 .cache/
 .eslintcache
 .stylelintcache
+
+# Large files & installers
+*.exe
+*.msi
+*.zip
+*.tar.gz
