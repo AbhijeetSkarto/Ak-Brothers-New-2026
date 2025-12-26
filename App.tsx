@@ -55,11 +55,12 @@ const App: React.FC = () => {
               <Route path="/pre-weddings/:id" element={<PreWeddingDetails />} />
               
               {NAV_SECTIONS.filter(s => !['/images', '/films', '/stories', '/photobooks', '/pre-weddings'].includes(s.path)).map((section) => (
-                <Route 
-                  key={section.path} 
-                  path={section.path} 
-                  element={<DynamicCategory title={section.name} subtitle="Artistic Selection" />} 
-                />
+                <React.Fragment key={section.path}>
+                  <Route 
+                    path={section.path} 
+                    element={<DynamicCategory title={section.name} subtitle="Artistic Selection" />} 
+                  />
+                </React.Fragment>
               ))}
 
               <Route path="/contact" element={<Contact />} />
