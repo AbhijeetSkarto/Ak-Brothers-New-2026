@@ -1,25 +1,33 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { GALLERY_DATABASE } from '../constants.tsx';
-import { ArrowLeft, Camera, X, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Camera, Sparkles } from 'lucide-react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PreWeddingDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const album = GALLERY_DATABASE.preWeddings.find(a => a.id === id);
-  const [selectedImageIdx, setSelectedImageIdx] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (album) {
       const ctx = gsap.context(() => {
-        gsap.from('.gallery-img', {
-          opacity: 0,
-          y: 30,
-          duration: 1,
-          stagger: 0.1,
-          ease: 'power2.out'
+        gsap.utils.toArray('.reveal-image').forEach((img: any) => {
+          gsap.from(img, {
+            opacity: 0,
+            y: 50,
+            duration: 1.4,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: img,
+              start: 'top 90%',
+              toggleActions: 'play none none none'
+            }
+          });
         });
       }, containerRef);
       return () => ctx.revert();
@@ -28,126 +36,72 @@ const PreWeddingDetails: React.FC = () => {
 
   if (!album) {
     return (
-      <div className="pt-40 min-h-screen bg-obsidian flex flex-col items-center justify-center text-center px-6">
-        <h2 className="font-cinzel text-3xl text-silver mb-8 uppercase tracking-widest">Collection Not Found</h2>
-        <Link to="/pre-weddings" className="text-gold font-cinzel text-xs tracking-[0.5em] uppercase border-b border-gold/40 pb-2">Back to Collections</Link>
+      <div className="pt-40 min-h-screen bg-[#fdfcfb] flex flex-col items-center justify-center text-center px-6">
+        <h2 className="font-cinzel text-2xl text-obsidian mb-8 uppercase tracking-widest">Collection Not Found</h2>
+        <Link to="/pre-weddings" className="text-gold font-cinzel text-xs tracking-widest uppercase border-b border-gold/40 pb-2">Back to Collections</Link>
       </div>
     );
   }
 
-  const handleNext = () => {
-    if (selectedImageIdx !== null) {
-      setSelectedImageIdx((selectedImageIdx + 1) % album.images.length);
-    }
-  };
-
-  const handlePrev = () => {
-    if (selectedImageIdx !== null) {
-      setSelectedImageIdx((selectedImageIdx - 1 + album.images.length) % album.images.length);
-    }
-  };
-
   return (
-    <div ref={containerRef} className="bg-obsidian min-h-screen selection:bg-gold/10">
-      {/* Immersive Header */}
-      <section className="relative h-[60vh] md:h-[80vh] flex flex-col items-center justify-center text-center overflow-hidden">
-         <div className="absolute inset-0 bg-cover bg-center opacity-30 grayscale-[0.3]" style={{ backgroundImage: `url(${album.coverImage})` }} />
-         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent" />
-         
-         <div className="relative z-10 px-6 max-w-4xl">
-            <Link to="/pre-weddings" className="flex items-center justify-center gap-3 text-platinum/40 hover:text-gold transition-colors mb-12 group uppercase text-[9px] tracking-[0.6em]">
-              <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Back to Collections
-            </Link>
-            
-            <span className="text-gold font-cinzel text-[10px] tracking-[1em] uppercase mb-8 block opacity-60">Visual Chapter</span>
-            <h1 className="font-cinzel text-4xl md:text-8xl text-silver tracking-tighter leading-none uppercase mb-10">{album.clientName}</h1>
-            <p className="text-platinum/50 text-[10px] md:text-xs tracking-[0.3em] uppercase max-w-lg mx-auto leading-loose font-manrope font-light">
-              {album.description}
-            </p>
-         </div>
-      </section>
-
-      {/* Luxury Gallery Grid */}
-      <div className="container mx-auto px-4 md:px-10 lg:px-24 pb-40 -mt-20 relative z-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
-          {album.images.map((img, i) => (
-            <div 
-              key={i} 
-              onClick={() => setSelectedImageIdx(i)}
-              className="gallery-img group aspect-[4/5] bg-charcoal overflow-hidden border border-white/5 relative cursor-pointer shadow-2xl"
-            >
-              <img 
-                src={img} 
-                alt={`${album.clientName} Still ${i + 1}`} 
-                className="w-full h-full object-cover transition-all duration-[1.5s] group-hover:scale-110"
-                loading="lazy"
-              />
-              
-              {/* Refined Overlays */}
-              <div className="absolute inset-0 bg-obsidian/20 opacity-0 group-hover:opacity-100 transition-all duration-700 flex items-center justify-center">
-                 <div className="p-4 rounded-full border border-white/20 backdrop-blur-sm transform scale-90 group-hover:scale-100 transition-transform duration-700">
-                    <Maximize2 size={20} className="text-white/80" />
-                 </div>
-              </div>
-              
-              <div className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-                 <span className="text-gold font-cinzel text-[8px] tracking-[0.5em] uppercase">Frame {String(i + 1).padStart(2, '0')}</span>
-              </div>
-            </div>
-          ))}
+    <div className="bg-[#fdfcfb] min-h-screen pb-40 selection:bg-gold/10" ref={containerRef}>
+      {/* Editorial Header */}
+      <header className="pt-40 md:pt-56 pb-24 px-6 max-w-5xl mx-auto text-center">
+        <Link to="/pre-weddings" className="inline-flex items-center gap-3 text-platinum/60 hover:text-gold transition-all uppercase text-[9px] tracking-[0.5em] mb-16 group">
+          <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Back to Library
+        </Link>
+        <div className="flex flex-col items-center">
+          <Sparkles className="text-gold/20 mb-8" size={24} />
+          <span className="font-cinzel text-gold text-[10px] tracking-[1em] uppercase mb-6 block opacity-80">Collection</span>
+          <h1 className="font-cinzel text-5xl md:text-8xl text-obsidian tracking-tighter uppercase mb-12 leading-none">
+            {album.clientName}
+          </h1>
+          <div className="w-12 h-[1px] bg-gold/20 mb-12" />
+          <p className="font-manrope text-sm md:text-lg tracking-[0.2em] uppercase text-platinum/60 font-light max-w-xl mx-auto leading-relaxed italic">
+            {album.description}
+          </p>
         </div>
+      </header>
 
-        {/* Closing Quote */}
-        <div className="mt-40 text-center max-w-2xl mx-auto border-t border-white/5 pt-20">
-           <Camera size={24} className="text-gold/20 mx-auto mb-10" />
-           <p className="text-silver/40 font-cinzel text-xs tracking-[0.8em] uppercase leading-loose italic">
-             Every portrait is a story told in silence.
-           </p>
+      {/* Editorial Magazine Grid */}
+      <div className="container mx-auto px-6 max-w-[1440px]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-20">
+          {album.images.map((img, i) => {
+            // Create an editorial rhythm: some full width, some half, some offset
+            const isFullWidth = i % 5 === 0;
+            const isOffset = i % 3 === 0 && !isFullWidth;
+            
+            return (
+              <div 
+                key={i} 
+                className={`reveal-image bg-black/5 overflow-hidden shadow-2xl shadow-black/[0.03] ${
+                  isFullWidth ? 'md:col-span-12 aspect-[21/9]' : 
+                  isOffset ? 'md:col-span-5 md:mt-24 aspect-[4/5]' : 
+                  'md:col-span-7 aspect-[4/5]'
+                }`}
+              >
+                <img 
+                  src={img} 
+                  alt={`${album.clientName} frame ${i + 1}`} 
+                  loading="lazy"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-[2s] ease-out"
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
-
-      {/* Premium Lightbox Modal */}
-      {selectedImageIdx !== null && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-10 bg-obsidian/98 backdrop-blur-3xl animate-in fade-in duration-500">
-          <button 
-            onClick={() => setSelectedImageIdx(null)}
-            className="absolute top-6 right-6 md:top-12 md:right-12 text-gold hover:text-white transition-colors p-3"
-          >
-            <X size={32} strokeWidth={1.5} />
-          </button>
-
-          {/* Navigation */}
-          <button 
-            onClick={handlePrev}
-            className="absolute left-4 md:left-12 text-gold/40 hover:text-gold transition-colors p-4"
-          >
-            <ChevronLeft size={48} strokeWidth={1} />
-          </button>
-          
-          <button 
-            onClick={handleNext}
-            className="absolute right-4 md:right-12 text-gold/40 hover:text-gold transition-colors p-4"
-          >
-            <ChevronRight size={48} strokeWidth={1} />
-          </button>
-
-          {/* Image Container */}
-          <div className="w-full h-full flex flex-col items-center justify-center gap-10">
-            <div className="relative max-w-5xl max-h-[80vh] overflow-hidden shadow-2xl border border-white/10 group">
-              <img 
-                src={album.images[selectedImageIdx]} 
-                alt="Selected Gallery Still" 
-                className="w-full h-full object-contain animate-in zoom-in-95 duration-700"
-              />
-            </div>
-            
-            <div className="flex flex-col items-center gap-4 text-center">
-               <span className="text-gold font-cinzel text-[10px] tracking-[1em] uppercase block opacity-80">{album.clientName}</span>
-               <p className="text-silver/30 text-[9px] tracking-[0.5em] uppercase">Image {selectedImageIdx + 1} of {album.images.length}</p>
-            </div>
-          </div>
+      
+      {/* Visual Narrative Break */}
+      <section className="mt-40 md:mt-64 mb-32 text-center px-6">
+        <div className="max-w-2xl mx-auto py-24 border-t border-black/5">
+          <Camera className="text-gold/20 mx-auto mb-10" size={32} />
+          <h3 className="font-cinzel text-obsidian text-3xl md:text-5xl tracking-tight uppercase mb-12 leading-snug">Every chapter deserves to be documented.</h3>
+          <Link to="/contact" className="inline-block bg-gold text-white px-14 py-6 font-cinzel text-[10px] tracking-[0.6em] uppercase hover:bg-obsidian transition-all duration-700 shadow-2xl shadow-gold/20">
+            Book Your Session
+          </Link>
         </div>
-      )}
+      </section>
     </div>
   );
 };

@@ -27,26 +27,26 @@ const FAQ: React.FC = () => {
   return (
     <div className="pt-32 pb-40 bg-obsidian min-h-screen">
       <div className="container mx-auto px-6 max-w-4xl">
-        <div className="text-center mb-20">
-          <h1 className="font-cinzel text-5xl text-silver mb-6 uppercase tracking-[0.1em]">Inquiry Center</h1>
-          <div className="w-20 h-[1px] bg-gold mx-auto mb-10" />
-          <p className="text-platinum/60 font-light">Everything you need to know about working with AK BROTHERS.</p>
+        <div className="text-center mb-24">
+          <h1 className="font-cinzel text-4xl md:text-7xl text-silver mb-8 uppercase tracking-[0.2em] font-bold">Inquiry Center</h1>
+          <div className="w-24 h-[1px] bg-gold mx-auto mb-12" />
+          <p className="text-platinum text-lg md:text-xl font-bold opacity-70 tracking-wide">Everything you need to know about working with AK BROTHERS.</p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-6">
           {FAQS.map((faq, idx) => (
-            <div key={idx} className="border border-white/5 bg-charcoal/30 overflow-hidden">
+            <div key={idx} className="border-2 border-white/5 bg-charcoal/30 overflow-hidden rounded-xl">
               <button 
                 onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
-                className="w-full flex items-center justify-between p-8 text-left transition-colors hover:bg-white/5"
+                className="w-full flex items-center justify-between p-10 text-left transition-colors hover:bg-white/10"
               >
-                <span className="font-cinzel text-lg text-silver">{faq.q}</span>
+                <span className="font-cinzel text-xl md:text-2xl text-silver font-bold tracking-wide">{faq.q}</span>
                 <span className="text-gold">
-                  {openIdx === idx ? <Minus size={20} /> : <Plus size={20} />}
+                  {openIdx === idx ? <Minus size={24} strokeWidth={2.5} /> : <Plus size={24} strokeWidth={2.5} />}
                 </span>
               </button>
-              <div className={`transition-all duration-500 ease-in-out ${openIdx === idx ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
-                <div className="p-8 pt-0 text-platinum font-light leading-relaxed border-t border-white/5">
+              <div className={`transition-all duration-500 ease-in-out ${openIdx === idx ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
+                <div className="p-10 pt-0 text-platinum text-base md:text-lg font-bold leading-relaxed border-t border-white/10 opacity-80">
                   {faq.a}
                 </div>
               </div>
@@ -54,10 +54,10 @@ const FAQ: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-20 p-12 text-center border-t border-white/5">
-           <h3 className="font-cinzel text-silver mb-4 uppercase tracking-widest">Still have questions?</h3>
-           <p className="text-platinum/50 mb-8 text-sm">Our concierge team is available 24/7 for consultation.</p>
-           <a href={`mailto:hello@akbrothers.com`} className="text-gold font-cinzel text-xs tracking-widest uppercase border-b border-gold/40 pb-1 hover:border-gold transition-all">Contact Support</a>
+        <div className="mt-28 p-12 text-center border-t border-white/10">
+           <h3 className="font-cinzel text-silver text-2xl md:text-3xl mb-6 uppercase tracking-widest font-bold">Still have questions?</h3>
+           <p className="text-platinum text-sm md:text-base mb-12 font-bold opacity-60">Our concierge team is available 24/7 for consultation.</p>
+           <a href={`mailto:aakashbatham19@gmail.com`} className="text-gold font-cinzel text-sm md:text-base tracking-[0.6em] uppercase border-b-2 border-gold/40 pb-2 hover:border-gold transition-all font-bold">Contact Support</a>
         </div>
       </div>
     </div>

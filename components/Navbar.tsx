@@ -10,138 +10,134 @@ const Navbar: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Sync scroll lock with menu state
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      document.body.style.height = '100vh';
     } else {
       document.body.style.overflow = '';
-      document.body.style.height = '';
     }
   }, [isOpen]);
 
-  // Close menu on route change
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  // Custom mobile order and naming as per requirements
-  const mobileMenuItems = [
-    { name: 'Home', path: '/' },
-    { name: 'Stories', path: '/stories' },
-    { name: 'Portraits', path: '/images' },
-    { name: 'Pre-Wedding', path: '/pre-weddings' },
-    { name: 'Wedding / PhotoBook', path: '/photobooks' },
-    { name: 'Films', path: '/films' },
-    { name: 'Contact', path: '/contact' },
-  ];
-
   return (
-    <nav className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${isScrolled || isOpen ? 'bg-obsidian/95 backdrop-blur-xl py-4 border-b border-white/5' : 'bg-transparent py-6'}`}>
-      <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3 group relative z-[120]">
-          <img 
-            src={BRAND.logo} 
-            alt={BRAND.name} 
-            className={`transition-all duration-500 ${isScrolled ? 'h-10 md:h-10' : 'h-12 md:h-14'} group-hover:scale-105`}
-          />
-          <span className="hidden sm:block font-cinzel text-[10px] md:text-xs tracking-[0.4em] text-silver group-hover:text-gold transition-colors uppercase leading-none">{BRAND.name}</span>
-        </Link>
-
-        {/* Desktop Links - Untouched as per request */}
-        <div className="hidden lg:flex items-center space-x-6 xl:space-x-10">
-          {NAV_SECTIONS.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className={`relative font-cinzel text-[10px] tracking-[0.2em] uppercase transition-all duration-300 
-                after:content-[''] after:absolute after:bottom-[-6px] after:left-0 after:h-[1px] after:bg-gold after:transition-all after:duration-300
-                ${location.pathname === link.path 
-                  ? 'text-gold after:w-full' 
-                  : 'text-platinum/60 hover:text-gold after:w-0 hover:after:w-full'}`}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Link 
-            to="/contact" 
-            className="bg-gold/10 border border-gold/40 px-6 py-2.5 text-[10px] tracking-[0.3em] uppercase text-gold hover:bg-gold hover:text-obsidian transition-all"
-          >
-            Connect
-          </Link>
-        </div>
-
-        {/* Mobile Toggle Button - Strictly visible and high contrast */}
-        <button 
-          onClick={toggleMenu} 
-          className="lg:hidden relative z-[120] text-gold p-3 -mr-2 flex items-center justify-center bg-gold/5 rounded-full border border-gold/10 active:scale-95 transition-transform" 
-          aria-label={isOpen ? "Close Menu" : "Open Menu"}
-        >
-          {isOpen ? <X size={28} strokeWidth={1.5} /> : <Menu size={28} strokeWidth={1.5} />}
-        </button>
-      </div>
-
-      {/* Redesigned Mobile Drawer - Full Width Slide-in */}
-      <div 
-        className={`fixed inset-0 bg-obsidian z-[110] transition-transform duration-500 ease-in-out lg:hidden ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+    <>
+      <nav 
+        className={`fixed top-0 left-0 w-full z-[100] transition-all duration-700 cubic-bezier(0.16, 1, 0.3, 1) ${
+          isScrolled 
+            ? 'bg-[#f9f7f2]/95 backdrop-blur-md py-4 border-b border-obsidian/5 shadow-sm' 
+            : 'bg-transparent py-8'
         }`}
       >
-        {/* Aesthetic Background Pattern for Luxury Look */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')]"></div>
-        
-        <div className="h-full w-full flex flex-col justify-center px-8 sm:px-12 py-24 overflow-y-auto">
-          {/* Menu Title */}
-          <div className="mb-12 border-l-2 border-gold pl-6">
-            <span className="text-gold font-cinzel text-[10px] tracking-[0.8em] uppercase block opacity-50 mb-2">Navigation</span>
-            <h2 className="text-silver font-cinzel text-2xl tracking-[0.2em] uppercase">The Portfolio</h2>
-          </div>
+        <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
+          {/* Logo */}
+          <Link to="/" className="relative z-[120] flex items-center gap-4 group">
+            <img 
+              src={BRAND.logo} 
+              alt={BRAND.name} 
+              className={`transition-all duration-700 ease-in-out ${isScrolled ? 'h-10 md:h-12' : 'h-14 md:h-16'} group-hover:scale-105`}
+            />
+            <div className="hidden lg:block overflow-hidden">
+              <span className={`font-cinzel text-[11px] tracking-[0.5em] font-bold uppercase transition-colors duration-500 ${isScrolled || isOpen ? 'text-obsidian' : 'text-silver'}`}>
+                {BRAND.name}
+              </span>
+            </div>
+          </Link>
 
-          {/* Navigation Items - 1 per row, min 48px height */}
-          <div className="flex flex-col gap-2 w-full">
-            {mobileMenuItems.map((link, index) => (
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center space-x-10">
+            {NAV_SECTIONS.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`flex items-center w-full min-h-[60px] border-b border-white/5 group transition-all duration-300 ${
-                  location.pathname === link.path ? 'pl-4' : 'pl-0'
+                className={`font-cinzel text-[12px] tracking-[0.25em] uppercase transition-all duration-300 relative group py-2 font-bold ${
+                  location.pathname === link.path ? 'text-gold' : 'text-obsidian/70 hover:text-obsidian'
                 }`}
               >
-                <div className="flex items-center justify-between w-full">
-                  <span className={`font-cinzel text-lg sm:text-xl tracking-[0.3em] uppercase transition-colors duration-300 ${
-                    location.pathname === link.path ? 'text-gold' : 'text-silver group-active:text-gold'
-                  }`}>
-                    {link.name}
-                  </span>
-                  <div className={`w-8 h-[1px] transition-all duration-500 ${
-                    location.pathname === link.path ? 'bg-gold w-12' : 'bg-white/10 w-0 group-active:w-8'
-                  }`}></div>
-                </div>
+                {link.name}
+                <span className={`absolute bottom-0 left-0 w-full h-[2px] bg-gold scale-x-0 transition-transform duration-500 origin-left group-hover:scale-x-100 ${location.pathname === link.path ? 'scale-x-100' : ''}`} />
+              </Link>
+            ))}
+            <Link 
+              to="/contact" 
+              className="border border-obsidian/30 px-10 py-4 text-[11px] tracking-[0.3em] font-bold uppercase text-obsidian hover:bg-obsidian hover:text-white transition-all duration-500"
+            >
+              Office
+            </Link>
+          </div>
+
+          {/* Hamburger / Close Toggle */}
+          <button 
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden relative z-[120] flex items-center justify-center p-3 text-obsidian bg-white/20 backdrop-blur rounded-full"
+            aria-label="Toggle Menu"
+          >
+            <div className="relative w-7 h-7">
+              <span className={`absolute inset-0 transition-all duration-500 ${isOpen ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'}`}>
+                <Menu size={28} strokeWidth={1.5} />
+              </span>
+              <span className={`absolute inset-0 transition-all duration-500 ${isOpen ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'}`}>
+                <X size={28} strokeWidth={1.5} />
+              </span>
+            </div>
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Editorial Menu */}
+      <div 
+        className={`fixed inset-0 z-[110] bg-[#f9f7f2] transition-all duration-700 cubic-bezier(0.16, 1, 0.3, 1) lg:hidden ${
+          isOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'
+        }`}
+      >
+        <div className="flex flex-col h-full justify-center px-10 relative overflow-hidden">
+          <div className="space-y-10 relative z-10">
+            <span className={`font-manrope text-[12px] tracking-[0.6em] uppercase text-platinum font-bold block mb-10 transition-all duration-700 delay-100 ${isOpen ? 'translate-y-0 opacity-80' : 'translate-y-4 opacity-0'}`}>
+              The Portfolio
+            </span>
+            
+            {[
+              { name: 'Home', path: '/' },
+              ...NAV_SECTIONS,
+              { name: 'Office', path: '/contact' }
+            ].map((link, i) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                style={{ 
+                  transitionDelay: isOpen ? `${200 + i * 80}ms` : '0ms' 
+                }}
+                className={`block font-cinzel text-4xl sm:text-5xl tracking-widest uppercase transition-all duration-700 ease-out font-bold ${
+                  isOpen ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+                } ${location.pathname === link.path ? 'text-gold' : 'text-obsidian hover:text-gold'}`}
+              >
+                {link.name}
               </Link>
             ))}
           </div>
 
-          {/* Contact Details in Menu Footer */}
-          <div className="mt-16 pt-10 border-t border-white/5 space-y-4">
-             <div className="flex items-center gap-4 text-platinum/40 font-manrope text-[10px] tracking-[0.3em] uppercase">
-                <span>Inquiry: {BRAND.email}</span>
-             </div>
-             <div className="flex items-center gap-4 text-platinum/40 font-manrope text-[10px] tracking-[0.3em] uppercase">
-                <span>Call: +91 {BRAND.phone}</span>
-             </div>
+          <div 
+            className={`mt-20 pt-10 border-t border-obsidian/10 space-y-6 transition-all duration-700 ease-out ${
+              isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+            style={{ transitionDelay: isOpen ? '800ms' : '0ms' }}
+          >
+            <p className="font-manrope text-sm tracking-[0.2em] uppercase text-obsidian font-bold">{BRAND.email}</p>
+            <div className="flex gap-8">
+               <a href={BRAND.instagram} target="_blank" className="font-manrope text-xs tracking-[0.3em] uppercase text-platinum font-bold hover:text-gold transition-colors">Instagram</a>
+               <a href={BRAND.youtube} target="_blank" className="font-manrope text-xs tracking-[0.3em] uppercase text-platinum font-bold hover:text-gold transition-colors">Youtube</a>
+            </div>
           </div>
         </div>
       </div>
-    </nav>
+    </>
   );
 };
 

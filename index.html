@@ -3,32 +3,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>AK Brothers Photography | Cinematic Wedding Legacies</title>
-    <meta name="description" content="Bhopal's premier wedding cinematography office. Capturing stories that echo through generations with AK Brothers Photography.">
+    <meta name="description" content="Bhopal's premier wedding cinematography studio. Capturing stories that echo through generations with AK Brothers Photography.">
     
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Manrope:wght@200;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        obsidian: '#0a0a0a',
-                        charcoal: '#141414',
-                        silver: '#e2e2e2',
-                        platinum: '#A0A0A0',
-                        gold: '#d4af37',
+                        obsidian: '#1a1a1a', // Softer, high-contrast black
+                        gold: '#b8962e',     // Slightly deeper gold for better contrast on white
+                        platinum: '#555555', // Darker grey for accessible body text
+                        silver: '#f9f7f2',
                     },
                     fontFamily: {
                         cinzel: ['Cinzel', 'serif'],
                         manrope: ['Manrope', 'sans-serif'],
                     },
+                    fontSize: {
+                        'xs': ['0.8125rem', { lineHeight: '1.6', letterSpacing: '0.2em' }],
+                        'sm': ['0.9375rem', { lineHeight: '1.7' }],
+                        'base': ['1.0625rem', { lineHeight: '1.75' }],
+                        'lg': ['1.125rem', { lineHeight: '1.8' }],
+                    }
                 },
             },
         };
@@ -36,61 +39,73 @@
 
     <style>
         :root {
-            --gold: #d4af37;
-            --obsidian: #0a0a0a;
-            --charcoal: #141414;
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            overflow-x: hidden;
-            width: 100%;
-            position: relative;
+            --gold: #b8962e;
+            --silver: #f9f7f2;
+            --obsidian: #1a1a1a;
         }
 
         html {
             scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
+            font-size: 16px; /* Base accessibility standard */
+        }
+
+        @media (min-width: 1024px) {
+            html { font-size: 18px; }
         }
 
         body {
-            background-color: var(--obsidian);
-            color: #e2e2e2;
+            background-color: #fdfcfb;
+            color: var(--obsidian);
             font-family: 'Manrope', sans-serif;
             margin: 0;
             -webkit-font-smoothing: antialiased;
-            touch-action: manipulation;
-            overscroll-behavior-y: none;
+            overflow-x: hidden;
+            line-height: 1.7;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 3px; }
-        ::-webkit-scrollbar-track { background: var(--obsidian); }
+        /* Custom Scrollbar - Luxury Thin */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #fdfcfb; }
         ::-webkit-scrollbar-thumb { background: var(--gold); }
 
-        /* Loader */
         #loader {
-            position: fixed; inset: 0; background: var(--obsidian); z-index: 10000;
+            position: fixed; inset: 0; background: #fdfcfb; z-index: 10000;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: opacity 0.8s ease-out;
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .loader-bar { width: 100px; height: 1px; background: var(--gold); animation: grow 2s infinite ease-in-out; }
-        @keyframes grow { 0% { transform: scaleX(0); opacity: 0; } 50% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(0); opacity: 0; } }
+        
+        .loader-bar { width: 100px; height: 1px; background: #e0e0e0; position: relative; overflow: hidden; }
+        .loader-bar::after { content: ''; position: absolute; left: -100%; top: 0; width: 100%; height: 100%; background: var(--gold); animation: load 1.5s infinite ease-in-out; }
+        @keyframes load { 0% { left: -100%; } 100% { left: 100%; } }
 
-        /* Aesthetic Overlays */
-        .noise-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            opacity: 0.02; z-index: 9999; pointer-events: none;
-            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        /* Performance & Layout */
+        img { display: block; max-width: 100%; height: auto; }
+        .will-change-transform { will-change: transform; }
+
+        /* Typography & Form Global Refinements */
+        input, textarea {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 1rem !important;
+        }
+        
+        button {
+            cursor: pointer;
+            user-select: none;
         }
 
-        /* Prevent unwanted horizontal scroll on specific components */
-        #root {
-            width: 100%;
-            overflow-x: hidden;
+        /* Prevent Tap Highlight on Mobile */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Accessible Heading Contrast */
+        h1, h2, h3, h4 {
+            color: var(--obsidian);
+            letter-spacing: -0.01em;
+        }
+
+        .text-gold-accessible {
+            color: var(--gold);
         }
     </style>
 
@@ -105,8 +120,8 @@
     "gsap": "https://esm.sh/gsap@3.12.5",
     "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
     "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
     "react/": "https://esm.sh/react@^19.2.3/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
     "gsap/": "https://esm.sh/gsap@^3.14.2/"
   }
 }
@@ -116,29 +131,20 @@
 <body>
     <div id="loader">
         <div class="loader-bar"></div>
-        <span class="font-cinzel text-gold text-[8px] tracking-[0.5em] mt-6 uppercase">AK Brothers</span>
+        <span class="font-cinzel text-[10px] tracking-[1.5em] text-obsidian mt-12 uppercase opacity-60">AK Brothers</span>
     </div>
     
-    <div class="noise-overlay"></div>
     <div id="root"></div>
 
     <script type="module" src="index.tsx"></script>
 
     <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            const checkRoot = setInterval(() => {
-                const root = document.getElementById('root');
-                if (root && root.children.length > 0) {
-                    clearInterval(checkRoot);
-                    setTimeout(() => {
-                        const loader = document.getElementById('loader');
-                        if (loader) {
-                            loader.style.opacity = '0';
-                            setTimeout(() => loader.style.display = 'none', 800);
-                        }
-                    }, 500);
-                }
-            }, 100);
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 1000);
+            }
         });
     </script>
 <script type="module" src="/index.tsx"></script>

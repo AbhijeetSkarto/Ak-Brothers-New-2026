@@ -54,7 +54,7 @@ const Footer: React.FC = () => {
           <p>© 2024 {BRAND.name.toUpperCase()}. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-10">
             <Link to="/faq" className="hover:text-gold transition-colors min-h-[44px] flex items-center">FAQ</Link>
-            <Link to="/contact" className="hover:text-gold transition-colors min-h-[44px] flex items-center">Booking</Link>
+            <Link to="/contact" className="hover:text-gold transition-colors min-h-[44px] flex items-center">Office</Link>
           </div>
         </div>
       </div>

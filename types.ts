@@ -12,7 +12,8 @@ export interface Story {
   clientName: string;
   location?: string;
   description: string;
-  image: string;
+  image: string; // Featured cover image
+  images?: string[]; // Collection of secondary images
 }
 
 export interface FilmItem {

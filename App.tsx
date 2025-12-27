@@ -13,6 +13,7 @@ import DynamicCategory from './pages/DynamicCategory.tsx';
 import Images from './pages/Images.tsx';
 import Films from './pages/Films.tsx';
 import Stories from './pages/Stories.tsx';
+import StoryDetails from './pages/StoryDetails.tsx';
 import Photobooks from './pages/Photobooks.tsx';
 import PhotobookDetails from './pages/PhotobookDetails.tsx';
 import PreWeddings from './pages/PreWeddings.tsx';
@@ -27,8 +28,8 @@ const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) =
     window.scrollTo(0, 0);
     const ctx = gsap.context(() => {
       gsap.fromTo(containerRef.current, 
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }
+        { opacity: 0 },
+        { opacity: 1, duration: 0.6, ease: 'power2.inOut' }
       );
     });
     return () => ctx.revert();
@@ -40,15 +41,16 @@ const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) =
 const App: React.FC = () => {
   return (
     <Router>
-      <div className="flex flex-col min-h-screen bg-obsidian font-manrope selection:bg-gold selection:text-obsidian">
+      <div className="flex flex-col min-h-screen bg-[#f9f7f2] font-manrope selection:bg-gold/20 selection:text-obsidian">
         <Navbar />
-        <main className="flex-grow pt-16 md:pt-24">
+        <main className="flex-grow">
           <PageTransition>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/images" element={<Images />} />
               <Route path="/films" element={<Films />} />
               <Route path="/stories" element={<Stories />} />
+              <Route path="/stories/:id" element={<StoryDetails />} />
               <Route path="/photobooks" element={<Photobooks />} />
               <Route path="/photobooks/:id" element={<PhotobookDetails />} />
               <Route path="/pre-weddings" element={<PreWeddings />} />
